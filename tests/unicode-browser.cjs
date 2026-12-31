@@ -1,12 +1,11 @@
-// Run against the built app with Playwright available outside project dependencies.
-const { chromium } = require('playwright');
+const { launchBrowser } = require('./launch.cjs');
 const assert = require('node:assert/strict');
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await launchBrowser();
   try {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    const base = process.env.CATALOG_TEST_URL || 'http://localhost:3000';
+    const base = process.env.CATALOG_URL || process.env.CATALOG_TEST_URL || 'http://127.0.0.1:8605';
     const query = '😀'.repeat(100);
     await page.goto(base + '/?q=' + encodeURIComponent(query));
     assert.equal(await page.getByLabel('Search notes').inputValue(), query);

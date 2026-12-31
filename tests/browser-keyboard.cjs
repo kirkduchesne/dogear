@@ -1,7 +1,7 @@
-const { chromium } = require('playwright');
+const { launchBrowser } = require('./launch.cjs');
 const assert = require('node:assert/strict');
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await launchBrowser();
   const page = await browser.newPage({
     viewport: { width: 1280, height: 1000 },
   });
@@ -13,7 +13,7 @@ const assert = require('node:assert/strict');
     .getByRole('button', { name: 'Save to reading list', exact: true })
     .first()
     .waitFor();
-  await page.screenshot({ path: '/tmp/catalog26-preview.png', fullPage: true });
+  await page.screenshot({ path: 'test-results/catalog26-preview.png', fullPage: true });
   await page
     .getByRole('button', { name: 'Save to reading list', exact: true })
     .first()
@@ -28,7 +28,7 @@ const assert = require('node:assert/strict');
     .first()
     .waitFor();
   await page.screenshot({
-    path: '/tmp/catalog26-reading-list.png',
+    path: 'test-results/catalog26-reading-list.png',
     fullPage: true,
   });
   await page.getByLabel(/Reading status/).selectOption('unread');
@@ -48,7 +48,7 @@ const assert = require('node:assert/strict');
   await page.waitForFunction(() => document.activeElement?.tagName === 'INPUT');
   await page.setViewportSize({ width: 375, height: 812 });
   await page.screenshot({
-    path: '/tmp/catalog26-reading-mobile.png',
+    path: 'test-results/catalog26-reading-mobile.png',
     fullPage: true,
   });
   assert(

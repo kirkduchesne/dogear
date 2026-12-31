@@ -1,8 +1,8 @@
 const base = process.env.CATALOG_URL || 'http://127.0.0.1:8605';
-const { chromium } = require('playwright');
+const { launchBrowser } = require('./launch.cjs');
 const assert = require('node:assert/strict');
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await launchBrowser();
   const page = await browser.newPage({
     javaScriptEnabled: false,
     viewport: { width: 375, height: 812 },
@@ -113,7 +113,7 @@ const assert = require('node:assert/strict');
   for (const path of ['/notes/0', '/notes/01', '/notes/25', '/notes/nope'])
     assert.equal((await page.goto(base + '' + path)).status(), 404);
   await page.goto(base + '/?category=JavaScript&sort=title');
-  await page.screenshot({ path: '/tmp/catalog26-mobile.png', fullPage: true });
+  await page.screenshot({ path: 'test-results/catalog26-mobile.png', fullPage: true });
   assert(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -130,7 +130,7 @@ const assert = require('node:assert/strict');
   await page.setViewportSize({ width: 1280, height: 1000 });
   await page.goto(base + '/?category=JavaScript&sort=title');
   await page.screenshot({
-    path: '/tmp/catalog26-catalog-preview.png',
+    path: 'test-results/catalog26-catalog-preview.png',
     fullPage: true,
   });
   await browser.close();
