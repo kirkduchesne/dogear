@@ -1,7 +1,7 @@
-const { chromium } = require('playwright');
+const { launchBrowser } = require('./launch.cjs');
 const assert = require('node:assert/strict');
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await launchBrowser();
   const context = await browser.newContext({
     viewport: { width: 1280, height: 950 },
   });

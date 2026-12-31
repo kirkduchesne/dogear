@@ -17,7 +17,7 @@ The name comes from folding down a page corner to mark your place. Saved notes s
 
 ## Run
 
-Use Node 22.23.4 (`nvm install && nvm use`), then:
+Use Node 22.24.0 (`nvm install && nvm use`), then:
 
 ```sh
 npm ci
@@ -26,7 +26,7 @@ npm run dev -- --hostname 127.0.0.1
 
 Open `http://localhost:3000`. For a production build, run `npm run build` followed by `npm start -- --hostname 127.0.0.1`.
 
-The current stack is Next.js 15.5.28, React 19.1.1, TypeScript 5.9.2, Tailwind CSS 3.4.1, lucide-react 0.542.0, and Fontsource variable fonts. Historical local checks used Node 20.19.0 and CI pinned 20.19.5. Current local and CI runs use the patched Node 22.23.4 baseline in `.nvmrc`.
+The project uses Next.js 16.5.3, React 19.3.1, TypeScript 5.9.3 and Tailwind CSS 3.4.19. Next.js uses Turbopack for development and production builds. Run `npm run typecheck` on a fresh checkout to generate route types before TypeScript validation.
 
 ## Browse and read
 
@@ -60,12 +60,12 @@ npm run benchmark
 
 Tests cover composed filters, ordering, facet counts, page bounds, Unicode, authored metadata, safe return URLs, reading state, backup bounds, and stale-write guards. Browser checks cover all 24 details, malformed-route 404 responses, keyboard navigation, 100-emoji searches, narrow screens, and JavaScript-disabled workflows. Reading-list browser checks cover reload persistence, status changes, filtered downloads, cancel/edit invalidation, current-state merging, stale tabs, corrupt/blocked storage, and focus recovery. The preview above is an actual application screenshot.
 
-With Playwright available externally and the production server running, execute `node tests/browser-old.cjs` and `node tests/browser-new.cjs`, `node tests/browser-keyboard.cjs`, and `node tests/browser-navigation.cjs`. Set `CATALOG_URL` to the server origin; it defaults to `http://127.0.0.1:8605`. No browser dependency is required for ordinary unit checks.
+After `npm run build`, run `npm start -- --hostname 127.0.0.1 --port 8605` in one terminal and `npm run test:browser` in another. The tests use the pinned Playwright package and installed Chrome. Set `CHROME_PATH` to a Chromium executable to use a different browser build, or `CATALOG_URL` to test a different server. Screenshots go to the ignored `test-results/` directory.
 
 A repeated-query microbenchmark on the real 24-entry collection measured a median **68.093 ms before and 6.614 ms after** for 2,400 evaluations in one run. Precomputed search text and shared facet passes reduce repeated query work. These are in-process measurements, not page-load timings or evidence of a noticeable user-facing improvement. See [the reproducible benchmark](benchmarks/README.md) for rounds, parity checks, and limitations.
 
 ## Scope and credits
 
-Content is authored locally in `lib/catalog.ts`. Reading-list persistence uses browser localStorage; there is no account or database. Node 22.23.4 and Next.js 15.5.28 provide the current security baseline. The Next.js PostCSS override uses the same patched version as the direct build dependency. Some build-tool dependencies retain known advisories; review and resolve them before production deployment.
+Content is authored locally in `lib/catalog.ts`. Reading-list persistence uses browser localStorage; there is no account or database. Check the full dependency tree with `npm audit` and the production tree with `npm audit --omit=dev` before deploying.
 
 The shadcn/ui Button and Input started from revision [`c21ecfb665214e18cd5914ea319f925cd676e786`](https://github.com/shadcn-ui/ui/tree/c21ecfb665214e18cd5914ea319f925cd676e786) and have since been restyled for the Dogear theme. The other primitives in `components/ui/` follow shadcn/ui patterns. The MIT notice is retained in `SHADCN-LICENSE.md`. Icon paths in `components/icons.tsx` come from Lucide (ISC).
